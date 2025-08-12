@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Client Information Form</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;z-index:10}
+  .container{max-width:1100px;margin:0 auto;padding:16px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .logo{max-height:48px}
+  h1{margin:0}
+  .section{background:#fafafa;border:1px solid #e6e8eb;border-radius:12px;padding:14px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+  label{display:block;font-size:12px;color:#64748b;margin:6px 0 4px}
+  input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-12{grid-column:span 12}
+  .btn{border:1px solid #cbd5e1;background:white;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:white;border-color:transparent}
+  .table{width:100%;border-collapse:collapse}
+  .table th,.table td{border:1px solid #e5e7eb;padding:8px;font-size:13px}
+  .pill{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px dashed #cbd5e1;border-radius:999px;font-size:12px}
+  .help{font-size:12px;color:#64748b}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin:24px 0}
+  .note{font-size:12px;color:#6b7280}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container row" style="justify-content:space-between">
+    <div class="row">
+      <img class="logo" alt="Logo" src="" onerror="this.style.display='none'"/>
+      <h1>Client Information Form</h1>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="saveDraft">Save Draft</button>
+      <button class="btn" type="button" id="loadDraft">Load Draft</button>
+    </div>
+  </div>
+</header>
+
+<form id="clientForm">
+  <div class="container">
+
+    <!-- Client Information -->
+    <div class="section">
+      <h2>Client Information</h2>
+      <div class="grid">
+        <div class="col-6"><label>Client Name *</label><input name="clientName" required/></div>
+        <div class="col-3"><label>Date</label><input type="date" name="date"/></div>
+        <div class="col-3"><label>Time</label><input type="time" name="time"/></div>
+
+        <div class="col-3"><label>Language</label>
+          <select name="language"><option value="">Select</option><option>English</option><option>Hindi</option><option>Gujarati</option><option>Other</option></select>
+        </div>
+        <div class="col-4"><label>Line 1 (A01-A20)</label>
+          <select id="line1" name="line1"><option value="">Select</option></select>
+        </div>
+        <div class="col-4"><label>Line 2 (B01-B20)</label>
+          <select id="line2" name="line2"><option value="">Select</option></select>
+        </div>
+        <div class="col-4"><label>Line 3</label>
+          <select name="line3"><option value="">Select</option><option>C1</option><option>C2</option></select>
+        </div>
+
+        <div class="col-3"><label>Charging (%)</label><input type="number" min="0" max="100" name="charging"/></div>
+        <div class="col-3"><label>Plugin</label><input name="plugin"/></div>
+        <div class="col-6"><label>Current Location</label>
+          <select name="currentLocation"><option value="">Select</option><option>Home</option><option>Office</option><option>Work</option><option>Friend</option><option>Other</option></select>
+        </div>
+
+        <div class="col-3"><label>Third Party (Y/N)</label><select name="thirdParty"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Client DOB</label><input type="date" name="dob"/></div>
+        <div class="col-3"><label>Client Age</label><input type="number" min="0" name="age"/></div>
+        <div class="col-3"><label>Aadhaar Number</label><input name="aadhaar"/></div>
+
+        <div class="col-3"><label>Gender</label><select name="gender"><option value=""></option><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="col-3"><label>Marriage (Y/N)</label><select name="marriage"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Kids (0–5)</label><select name="kids"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+        <div class="col-3"><label>Date of Marriage</label><input type="date" name="dom"/></div>
+
+        <div class="col-3"><label>Number (Y/N)</label><select name="numberActive"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>WhatsApp (Y/N)</label><select name="whatsapp"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Phone Number</label><input name="phone1"/></div>
+        <div class="col-3"><label>2nd Number</label><input name="phone2"/></div>
+
+        <div class="col-3"><label>Emergency No</label><input name="emergencyNo"/></div>
+        <div class="col-6"><label>E-mail</label><input type="email" name="email"/></div>
+        <div class="col-3"><label>Education</label>
+          <select name="education"><option value=""></option><option>Uneducated</option><option>Higher Edu</option><option>Bachelor</option><option>Master</option><option>Doctor/PHD</option></select>
+        </div>
+
+        <div class="col-3"><label>Work (Y/N)</label><select name="workYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Position</label><input name="position"/></div>
+        <div class="col-3"><label>Employment</label><select name="employment"><option value=""></option><option>Employed</option><option>Self-Employed</option><option>Student</option><option>Retired</option></select></div>
+        <div class="col-3"><label>Working Since</label><input type="number" min="1900" max="2100" name="workSince"/></div>
+
+        <div class="col-6"><label>Company Name</label><input name="companyName"/></div>
+        <div class="col-12"><label>Current Address</label><input name="currentAddress"/></div>
+
+        <div class="col-3"><label>Phone Model</label><input name="phoneModel"/></div>
+        <div class="col-3"><label>Other Phone (Y/N)</label><select name="otherPhoneYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Laptop (Y/N)</label><select name="laptopYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>2-wheeler (Y/N)</label><select name="twoWheelerYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>4-wheeler (Y/N)</label><select name="fourWheelerYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Total vehicles</label><input type="number" min="0" name="totalVehicle"/></div>
+        <div class="col-3"><label>Height (cm)</label><input type="number" min="0" name="height"/></div>
+        <div class="col-3"><label>Weight (kg)</label><input type="number" min="0" name="weight"/></div>
+        <div class="col-6"><label>Color Tone</label><select name="colorTone"><option value=""></option><option>Fair</option><option>Wheatish</option><option>Dusky</option><option>Dark</option></select></div>
+
+        <div class="col-3"><label>Passport (Y/N)</label><select name="passportYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Voter ID (Y/N)</label><select name="voterIdYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Place of Birth</label><input name="pob"/></div>
+        <div class="col-3"><label>Nationality</label><input name="nationality"/></div>
+        <div class="col-3"><label>Visa Rejected (Y/N)</label><select name="visaRejected"><option value=""></option><option>Y</option><option>N</option></select></div>
+        <div class="col-3"><label>Overstay (Y/N)</label><select name="overstayYN"><option value=""></option><option>Y</option><option>N</option></select></div>
+      </div>
+    </div>
+
+    <!-- Enhanced Family Members Section -->
+    <div class="section">
+      <h2>Family Members</h2>
+      <div class="help">Add each family member below. Click + Add Member to add more.</div>
+      <table class="table" id="familyTable">
+        <thead><tr>
+          <th>Member Name</th><th>Relation</th><th>Age</th><th>Occupation</th>
+          <th>Contact Number</th><th>Email</th><th>Remarks</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><input name="family_member[]" placeholder="Full Name"></td>
+            <td><select name="family_relation[]"><option value="">Select</option><option>Spouse</option><option>Child</option><option>Parent</option><option>Sibling</option><option>Other</option></select></td>
+            <td><input name="family_age[]" type="number" min="0" placeholder="Age"></td>
+            <td><input name="family_occupation[]" placeholder="Occupation"></td>
+            <td><input name="family_contact[]" placeholder="Phone"></td>
+            <td><input name="family_email[]" type="email" placeholder="Email"></td>
+            <td><input name="family_remarks[]" placeholder="Remarks"></td>
+            <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" onclick="addFamilyRow()">+ Add Member</button>
+      </div>
+    </div>
+
+    <!-- Enhanced Bank Details Section -->
+    <div class="section">
+      <h2>Bank Details</h2>
+      <div class="help">Add all bank accounts with complete details.</div>
+      <table class="table" id="bankTable">
+        <thead><tr>
+          <th>Bank Name</th><th>Account Number</th><th>Account Type</th><th>IFSC Code</th>
+          <th>Account Holder</th><th>Balance</th><th>Since</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><input name="bank_name[]" placeholder="Bank Name"></td>
+            <td><input name="bank_account[]" placeholder="Account No"></td>
+            <td><select name="bank_type[]"><option value="">Select</option><option>Savings</option><option>Current</option><option>FD</option><option>RD</option></select></td>
+            <td><input name="bank_ifsc[]" placeholder="IFSC Code"></td>
+            <td><input name="bank_holder[]" placeholder="Holder Name"></td>
+            <td><input name="bank_balance[]" type="number" placeholder="Balance"></td>
+            <td><input name="bank_since[]" type="date" placeholder="Since"></td>
+            <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" onclick="addBankRow()">+ Add Bank</button>
+      </div>
+    </div>
+
+    <!-- Enhanced Call Log Section -->
+    <div class="section">
+      <h2>Call Log</h2>
+      <div class="help">Record all calls made to/from the client.</div>
+      <table class="table" id="callTable">
+        <thead><tr>
+          <th>Date</th><th>Time</th><th>Direction</th><th>Duration</th>
+          <th>Summary</th><th>Follow-up</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><input name="call_date[]" type="date"></td>
+            <td><input name="call_time[]" type="time"></td>
+            <td><select name="call_direction[]"><option value="">Select</option><option>Incoming</option><option>Outgoing</option></select></td>
+            <td><input name="call_duration[]" placeholder="HH:MM"></td>
+            <td><textarea name="call_summary[]" placeholder="Call summary"></textarea></td>
+            <td><textarea name="call_followup[]" placeholder="Follow-up actions"></textarea></td>
+            <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="btn" onclick="addCallRow()">+ Add Call</button>
+      </div>
+    </div>
+
+    <!-- Client Stage -->
+    <div class="section">
+      <h2>Client Stage (According to the Script)</h2>
+      <div class="grid">
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_whatsapp"> WhatsApp</label>
+          <label><input type="checkbox" name="stage_idPhoto"> ID Photo</label>
+          <label><input type="checkbox" name="stage_frontId"> Front ID</label>
+          <label><input type="checkbox" name="stage_backId"> Back ID</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_cis"> CIS</label>
+          <label><input type="checkbox" name="stage_mainSuspect"> Main Suspect</label>
+          <label><input type="checkbox" name="stage_evidence"> Evidence</label>
+          <label><input type="checkbox" name="stage_cLetter"> C Letter</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_nSecret"> National Secret</label>
+          <label><input type="checkbox" name="stage_nsRules"> N.S. Rules & Regulations</label>
+          <label><input type="checkbox" name="stage_nsExplained"> N.S. Explained</label>
+          <label><input type="checkbox" name="stage_oath"> Oath</label>
+        </div>
+        <div class="col-3">
+          <label><input type="checkbox" name="stage_arrestWarrantExp"> Arrest Warrant Exp.</label>
+          <label><input type="checkbox" name="stage_arrestWarrantLetter"> Arrest Warrant Letter</label>
+          <label><input type="checkbox" name="stage_priority"> Priority</label>
+          <label><input type="checkbox" name="stage_request"> Request</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assets -->
+    <div class="section">
+      <h2>Assets (Ask in detail)</h2>
+      <div class="grid">
+        <div class="col-3">
+          <label><input id="asset_rd" name="asset_rd" type="checkbox"> RD</label>
+          <input class="asset-amt" id="asset_rd_amt" name="asset_rd_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_mutualFunds" name="asset_mutualFunds" type="checkbox"> Mutual Funds</label>
+          <input class="asset-amt" id="asset_mutualFunds_amt" name="asset_mutualFunds_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_shares" name="asset_shares" type="checkbox"> Shares</label>
+          <input class="asset-amt" id="asset_shares_amt" name="asset_shares_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_gold" name="asset_gold" type="checkbox"> Gold</label>
+          <input class="asset-amt" id="asset_gold_amt" name="asset_gold_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_diamond" name="asset_diamond" type="checkbox"> Diamond</label>
+          <input class="asset-amt" id="asset_diamond_amt" name="asset_diamond_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label><input id="asset_silver" name="asset_silver" type="checkbox"> Silver</label>
+          <input class="asset-amt" id="asset_silver_amt" name="asset_silver_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_vehicle" name="asset_vehicle" type="checkbox"> Vehicle</label>
+          <input class="asset-amt" id="asset_vehicle_amt" name="asset_vehicle_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_realestate" name="asset_realestate" type="checkbox"> Real estate</label>
+          <input class="asset-amt" id="asset_realestate_amt" name="asset_realestate_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_cash" name="asset_cash" type="checkbox"> Cash</label>
+          <input class="asset-amt" id="asset_cash_amt" name="asset_cash_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_crypto" name="asset_crypto" type="checkbox"> Crypto</label>
+          <input class="asset-amt" id="asset_crypto_amt" name="asset_crypto_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label><input id="asset_ppf" name="asset_ppf" type="checkbox"> PPF</label>
+          <input class="asset-amt" id="asset_ppf_amt" name="asset_ppf_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_pf" name="asset_pf" type="checkbox"> PF</label>
+          <input class="asset-amt" id="asset_pf_amt" name="asset_pf_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_coins" name="asset_coins" type="checkbox"> Coins</label>
+          <input class="asset-amt" id="asset_coins_amt" name="asset_coins_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_limitedBooks" name="asset_limitedBooks" type="checkbox"> Limited Books</label>
+          <input class="asset-amt" id="asset_limitedBooks_amt" name="asset_limitedBooks_amt" type="number" min="0" step="0.01" placeholder="Amount">
+          <label><input id="asset_expWatches" name="asset_expWatches" type="checkbox"> Exp. Watches</label>
+          <input class="asset-amt" id="asset_expWatches_amt" name="asset_expWatches_amt" type="number" min="0" step="0.01" placeholder="Amount">
+        </div>
+        <div class="col-3">
+          <label>Asset Notes</label>
+          <textarea name="assetNotes" placeholder="Details about assets..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;gap:10px;align-items:center">
+      <span class="note" id="submitNote"></span>
+      <div>
+        <button class="btn" type="button" id="downloadPdf">Download PDF</button>
+        <button class="btn primary" type="submit" id="submitBtn">Submit</button>
+      </div>
+    </div>
+
+    <div id="status" style="margin-top:12px"></div>
+    <footer>v2 — HTML form → (optional) Apps Script → Google Sheet • + PDF download</footer>
+  </div>
+
+  <!-- Printable (hidden) -->
+  <div id="printView" style="display:none; padding:24px; font-family:Arial;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+      <img id="printLogo" style="height:40px" />
+      <h2 style="margin:0">Client Information Form</h2>
+    </div>
+
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px;">
+      <h3 style="margin:0 0 8px">Client Information</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:12px">
+        <tbody id="printClientInfo"></tbody>
+      </table>
+    </div>
+
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px;">
+      <h3 style="margin:0 0 8px">Family Members</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:12px" id="printFamily">
+        <thead><tr>
+          <th>Name</th><th>Relation</th><th>Age</th><th>Occupation</th>
+          <th>Contact</th><th>Email</th><th>Remarks</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px;">
+      <h3 style="margin:0 0 8px">Bank Details</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:12px" id="printBanks">
+        <thead><tr>
+          <th>Bank Name</th><th>Account No</th><th>Type</th><th>IFSC</th>
+          <th>Holder</th><th>Balance</th><th>Since</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px;">
+      <h3 style="margin:0 0 8px">Call Log</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:12px" id="printCalls">
+        <thead><tr>
+          <th>Date</th><th>Time</th><th>Direction</th><th>Duration</th>
+          <th>Summary</th><th>Follow-up</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:16px;">
+      <h3 style="margin:0 0 8px">Assets</h3>
+      <table style="width:100%; border-collapse:collapse; font-size:12px" id="printAssets">
+        <thead><tr><th>Asset</th><th>Has</th><th>Amount</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div style="margin-top:8px;"><strong>Asset Notes:</strong> <span id="printAssetNotes"></span></div>
+    </div>
+  </div>
+</form>
+
+<!-- html2pdf (for PDF) -->
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+
+<script>
+/*** CONFIG: yahan apna /exec URL daalo agar Google Sheet me bhejna hai. Agar blank raha to Submit chhup jayega. ***/
+const SCRIPT_URL = ''; // example: 'https://script.google.com/macros/s/XXXXX/exec'
+
+/* Utility */
+function tableToArray(tbody, keys){
+  const rows = [];
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const inp = tr.querySelectorAll('input,select,textarea');
+    const o = {};
+    keys.forEach((k,i)=>o[k]=inp[i]?inp[i].value:'');
+    rows.push(o);
+  });
+  return rows;
+}
+
+/* Dynamic rows (global for onclick) */
+function removeRow(button) {
+  button.closest('tr').remove();
+}
+
+function addFamilyRow(obj={}) {
+  const tb = document.querySelector('#familyTable tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input name="family_member[]" value="${obj.member||''}" placeholder="Full Name"></td>
+    <td>
+      <select name="family_relation[]">
+        <option value="">Select</option>
+        <option ${obj.relation==='Spouse'?'selected':''}>Spouse</option>
+        <option ${obj.relation==='Child'?'selected':''}>Child</option>
+        <option ${obj.relation==='Parent'?'selected':''}>Parent</option>
+        <option ${obj.relation==='Sibling'?'selected':''}>Sibling</option>
+        <option ${obj.relation==='Other'?'selected':''}>Other</option>
+      </select>
+    </td>
+    <td><input name="family_age[]" type="number" min="0" value="${obj.age||''}" placeholder="Age"></td>
+    <td><input name="family_occupation[]" value="${obj.occupation||''}" placeholder="Occupation"></td>
+    <td><input name="family_contact[]" value="${obj.contact||''}" placeholder="Phone"></td>
+    <td><input name="family_email[]" type="email" value="${obj.email||''}" placeholder="Email"></td>
+    <td><input name="family_remarks[]" value="${obj.remarks||''}" placeholder="Remarks"></td>
+    <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+  `;
+  tb.appendChild(tr);
+}
+
+function addBankRow(obj={}) {
+  const tb = document.querySelector('#bankTable tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input name="bank_name[]" value="${obj.name||''}" placeholder="Bank Name"></td>
+    <td><input name="bank_account[]" value="${obj.account||''}" placeholder="Account No"></td>
+    <td>
+      <select name="bank_type[]">
+        <option value="">Select</option>
+        <option ${obj.type==='Savings'?'selected':''}>Savings</option>
+        <option ${obj.type==='Current'?'selected':''}>Current</option>
+        <option ${obj.type==='FD'?'selected':''}>FD</option>
+        <option ${obj.type==='RD'?'selected':''}>RD</option>
+      </select>
+    </td>
+    <td><input name="bank_ifsc[]" value="${obj.ifsc||''}" placeholder="IFSC Code"></td>
+    <td><input name="bank_holder[]" value="${obj.holder||''}" placeholder="Holder Name"></td>
+    <td><input name="bank_balance[]" type="number" value="${obj.balance||''}" placeholder="Balance"></td>
+    <td><input name="bank_since[]" type="date" value="${obj.since||''}" placeholder="Since"></td>
+    <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+  `;
+  tb.appendChild(tr);
+}
+
+function addCallRow(obj={}) {
+  const tb = document.querySelector('#callTable tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input name="call_date[]" type="date" value="${obj.date||''}"></td>
+    <td><input name="call_time[]" type="time" value="${obj.time||''}"></td>
+    <td>
+      <select name="call_direction[]">
+        <option value="">Select</option>
+        <option ${obj.direction==='Incoming'?'selected':''}>Incoming</option>
+        <option ${obj.direction==='Outgoing'?'selected':''}>Outgoing</option>
+      </select>
+    </td>
+    <td><input name="call_duration[]" value="${obj.duration||''}" placeholder="HH:MM"></td>
+    <td><textarea name="call_summary[]" placeholder="Call summary">${obj.summary||''}</textarea></td>
+    <td><textarea name="call_followup[]" placeholder="Follow-up actions">${obj.followup||''}</textarea></td>
+    <td><button type="button" class="btn" onclick="removeRow(this)">Remove</button></td>
+  `;
+  tb.appendChild(tr);
+}
+
+/* Assets: enable/disable amount inputs with checkbox */
+function bindAssetAmounts(){
+  document.querySelectorAll('.asset-amt').forEach(function(amt){
+    var chk = document.getElementById(amt.id.replace('_amt',''));
+    var sync = function(){ amt.disabled = !(chk && chk.checked); };
+    if (chk){ chk.addEventListener('change', sync); sync(); }
+  });
+}
+
+/* Draft save/load */
+document.addEventListener('DOMContentLoaded', function(){
+  // Populate Line1 (A01..A20) & Line2 (B01..B20)
+  var l1 = document.getElementById('line1');
+  var l2 = document.getElementById('line2');
+  for (var i=1;i<=20;i++){
+    var o1=document.createElement('option'); 
+    o1.textContent='A'+String(i).padStart(2,'0'); 
+    o1.value='A'+String(i).padStart(2,'0');
+    l1.appendChild(o1);
+    
+    var o2=document.createElement('option'); 
+    o2.textContent='B'+String(i).padStart(2,'0');
+    o2.value='B'+String(i).padStart(2,'0');
+    l2.appendChild(o2);
+  }
+
+  // Add initial rows
+  addFamilyRow(); 
+  addBankRow(); 
+  addCallRow(); 
+  bindAssetAmounts();
+
+  var submitBtn = document.getElementById('submitBtn');
+  var submitNote = document.getElementById('submitNote');
+  if (!SCRIPT_URL){
+    submitBtn.style.display='none';
+    submitNote.textContent = 'Note: Google Sheet submit disabled (SCRIPT_URL empty). Only PDF download will work.';
+  } else {
+    submitNote.textContent = 'Submissions go to Google Sheets.';
+  }
+
+  var form = document.getElementById('clientForm');
+  document.getElementById('saveDraft').onclick = function(){
+    const base = Object.fromEntries(new FormData(form).entries());
+    const fam = tableToArray(document.querySelector('#familyTable tbody'), ['member','relation','age','occupation','contact','email','remarks']);
+    const banks = tableToArray(document.querySelector('#bankTable tbody'), ['name','account','type','ifsc','holder','balance','since']);
+    const calls = tableToArray(document.querySelector('#callTable tbody'), ['date','time','direction','duration','summary','followup']);
+    
+    localStorage.setItem('clientFormDraftV3', JSON.stringify({base,fam,banks,calls}));
+    alert('Draft saved on this device.');
+  };
+  
+  document.getElementById('loadDraft').onclick = function(){
+    const raw = localStorage.getItem('clientFormDraftV3');
+    if(!raw) return alert('No draft found.');
+    const {base={},fam=[],banks=[],calls=[]} = JSON.parse(raw);
+    
+    // Load base form fields
+    for (const [k,v] of Object.entries(base)){
+      const el = form.elements[k]; 
+      if(!el) continue; 
+      if(el.type==='checkbox') el.checked=(v==='on'||v===true||v==='true'); 
+      else el.value=v; 
+    }
+    
+    // Load tables
+    const fb = document.querySelector('#familyTable tbody'); fb.innerHTML=''; fam.forEach(r=>addFamilyRow(r));
+    const bb = document.querySelector('#bankTable tbody'); bb.innerHTML=''; banks.forEach(r=>addBankRow(r));
+    const cb = document.querySelector('#callTable tbody'); cb.innerHTML=''; calls.forEach(r=>addCallRow(r));
+    
+    bindAssetAmounts();
+  };
+
+  // Submit (optional → only if SCRIPT_URL given)
+  form.addEventListener('submit', async function(e){
+    if (!SCRIPT_URL){ e.preventDefault(); return; }
+    e.preventDefault();
+    const status = document.getElementById('status');
+
+    const fam = tableToArray(document.querySelector('#familyTable tbody'),
+      ['member','relation','age','occupation','contact','email','remarks']);
+    const banks = tableToArray(document.querySelector('#bankTable tbody'),
+      ['name','account','type','ifsc','holder','balance','since']);
+    const calls = tableToArray(document.querySelector('#callTable tbody'),
+      ['date','time','direction','duration','summary','followup']);
+
+    const assetKeys = ['rd','mutualFunds','shares','gold','diamond','silver','vehicle','realestate','cash','crypto','ppf','pf','coins','limitedBooks','expWatches'];
+    const assets = {};
+    assetKeys.forEach(function(k){
+      const has = (document.getElementById('asset_'+k) || {}).checked || false;
+      const amtEl = document.getElementById('asset_'+k+'_amt');
+      const amt = amtEl ? amtEl.value : '';
+      if (has || amt) assets[k] = { has: has, amount: amt };
+    });
+
+    const fd = new FormData(form);
+    fd.append('family_json', JSON.stringify(fam));
+    fd.append('banks_json', JSON.stringify(banks));
+    fd.append('calls_json', JSON.stringify(calls));
+    fd.append('assets_json', JSON.stringify(assets));
+
+    const body = new URLSearchParams(fd);
+    try {
+      await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body });
+      status.innerHTML = '<div class="pill" style="border-color:#10b981;color:#065f46;background:#ecfdf5">Submitted!</div>';
+      form.reset(); 
+      // Add one empty row to each table after submit
+      document.querySelector('#familyTable tbody').innerHTML = '';
+      document.querySelector('#bankTable tbody').innerHTML = '';
+      document.querySelector('#callTable tbody').innerHTML = '';
+      addFamilyRow(); addBankRow(); addCallRow();
+      bindAssetAmounts();
+    } catch (err) {
+      console.error(err);
+      status.innerHTML = '<div class="pill" style="border-color:#ef4444;color:#991b1b;background:#fef2f2">Network error. Check connection.</div>';
+    }
+  });
+
+  // PDF builder
+  function kvRow(label, value) {
+    return '<tr>'+
+      '<td style="border:1px solid #e5e7eb; padding:6px; width:35%; font-weight:600">'+label+'</td>'+
+      '<td style="border:1px solid #e5e7eb; padding:6px">'+(value||'')+'</td>'+
+    '</tr>';
+  }
+  
+  async function generatePdf() {
+    const fd = new FormData(document.getElementById('clientForm'));
+    const get = (name) => (fd.get(name) || '').toString();
+
+    const infoTbody = document.getElementById('printClientInfo');
+    infoTbody.innerHTML = [
+      kvRow('Client Name', get('clientName')),
+      kvRow('Date / Time', get('date')+' '+get('time')),
+      kvRow('Language', get('language')),
+      kvRow('Lines', get('line1')+' • '+get('line2')+' • '+get('line3')),
+      kvRow('Charging (%)', get('charging')),
+      kvRow('Plugin', get('plugin')),
+      kvRow('Current Location', get('currentLocation')),
+      kvRow('Third Party', get('thirdParty')),
+      kvRow('DOB / Age', get('dob')+' / '+get('age')),
+      kvRow('Aadhaar', get('aadhaar')),
+      kvRow('Gender', get('gender')),
+      kvRow('Marriage / Kids', get('marriage')+' / '+get('kids')),
+      kvRow('DOM', get('dom')),
+      kvRow('Phones', get('phone1')+(get('phone2')?(' • '+get('phone2')):'')),
+      kvRow('Emergency No', get('emergencyNo')),
+      kvRow('Email', get('email')),
+      kvRow('Education', get('education')),
+      kvRow('Work / Position', get('workYN')+' / '+get('position')),
+      kvRow('Employment / Since', get('employment')+' / '+get('workSince')),
+      kvRow('Company', get('companyName')),
+      kvRow('Address', get('currentAddress')),
+      kvRow('Devices', 'Model: '+get('phoneModel')+' • Other: '+get('otherPhoneYN')+' • Laptop: '+get('laptopYN')),
+      kvRow('Vehicles', '2W: '+get('twoWheelerYN')+' • 4W: '+get('fourWheelerYN')+' • Total: '+get('totalVehicle')),
+      kvRow('Height / Weight / Tone', get('height')+'cm • '+get('weight')+'kg • '+get('colorTone')),
+      kvRow('IDs', 'Passport: '+get('passportYN')+' • VoterID: '+get('voterIdYN')),
+      kvRow('POB / Nationality', get('pob')+' / '+get('nationality')),
+      kvRow('Visa Rejected / Overstay', get('visaRejected')+' / '+get('overstayYN'))
+    ].join('');
+
+    // Family members
+    const pf = document.querySelector('#printFamily tbody'); pf.innerHTML = '';
+    document.querySelectorAll('#familyTable tbody tr').forEach(tr => {
+      const v = tr.querySelectorAll('input,select,textarea');
+      const row = [
+        v[0]&&v[0].value, v[1]&&v[1].value, v[2]&&v[2].value, v[3]&&v[3].value,
+        v[4]&&v[4].value, v[5]&&v[5].value, v[6]&&v[6].value
+      ].map(x => '<td style="border:1px solid #e5e7eb; padding:6px">'+(x||'')+'</td>').join('');
+      pf.insertAdjacentHTML('beforeend', '<tr>'+row+'</tr>');
+    });
+
+    // Bank details
+    const pb = document.querySelector('#printBanks tbody'); pb.innerHTML = '';
+    document.querySelectorAll('#bankTable tbody tr').forEach(tr => {
+      const v = tr.querySelectorAll('input,select');
+      const row = Array.from(v).slice(0, 7)
+        .map(x => '<td style="border:1px solid #e5e7eb; padding:6px">'+(x.value||'')+'</td>').join('');
+      pb.insertAdjacentHTML('beforeend', '<tr>'+row+'</tr>');
+    });
+
+    // Call log
+    const pc = document.querySelector('#printCalls tbody'); pc.innerHTML = '';
+    document.querySelectorAll('#callTable tbody tr').forEach(tr => {
+      const v = tr.querySelectorAll('input,select,textarea');
+      const row = Array.from(v).slice(0, 6)
+        .map(x => '<td style="border:1px solid #e5e7eb; padding:6px">'+(x.value||'')+'</td>').join('');
+      pc.insertAdjacentHTML('beforeend', '<tr>'+row+'</tr>');
+    });
+
+    // Assets
+    const pa = document.querySelector('#printAssets tbody'); pa.innerHTML = '';
+    const assetKeys = ['rd','mutualFunds','shares','gold','diamond','silver','vehicle','realestate','cash','crypto','ppf','pf','coins','limitedBooks','expWatches'];
+    const label = { rd:'RD', mutualFunds:'Mutual Funds', shares:'Shares', gold:'Gold', diamond:'Diamond',
+      silver:'Silver', vehicle:'Vehicle', realestate:'Real estate', cash:'Cash', crypto:'Crypto',
+      ppf:'PPF', pf:'PF', coins:'Coins', limitedBooks:'Limited Books', expWatches:'Exp. Watches' };
+    assetKeys.forEach(function(k){
+      const chk = document.getElementById('asset_'+k);
+      const amt = document.getElementById('asset_'+k+'_amt');
+      if (chk || amt) {
+        pa.insertAdjacentHTML('beforeend',
+          '<tr>'+
+            '<td style="border:1px solid #e5e7eb; padding:6px; width:40%">'+label[k]+'</td>'+
+            '<td style="border:1px solid #e5e7eb; padding:6px">'+(chk && chk.checked ? 'Yes' : 'No')+'</td>'+
+            '<td style="border:1px solid #e5e7eb; padding:6px">'+((amt && amt.value) ? amt.value : '')+'</td>'+
+          '</tr>');
+      }
+    });
+    document.getElementById('printAssetNotes').textContent = (fd.get('assetNotes')||'');
+
+    // Copy logo if present
+    const logo = document.querySelector('img.logo');
+    const printLogo = document.getElementById('printLogo');
+    if (logo && printLogo) printLogo.src = logo.src;
+
+    // Render to PDF
+    const el = document.getElementById('printView');
+    el.style.display = 'block';
+    const opt = {
+      margin: [10,10,10,10],
+      filename: 'Client_'+(fd.get('clientName')||'Form')+'.pdf',
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    await html2pdf().set(opt).from(el).save();
+    el.style.display = 'none';
+  }
+  
+  document.getElementById('downloadPdf').addEventListener('click', generatePdf);
+});
+</script>
+</body>
+</html>
